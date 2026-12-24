@@ -1,0 +1,30 @@
+# Rendered by install.sh into ~/.config/containers/systemd/ – edit the template in the repo.
+# Generates wikipedia-manager.service.
+
+[Unit]
+Description=Offline Wikipedia – ZIM manager
+
+[Container]
+ContainerName=wikipedia-manager
+Image=@MANAGER_IMAGE@
+Pod=wikipedia.pod
+Volume=@DATA_DIR@:/data:z
+Environment=MANAGER_PORT=@MANAGER_PORT@
+Environment=KIWIX_PORT=@KIWIX_PORT@
+# Host path of /data, only used in messages (e.g. the command to fix a file's label).
+Environment=HOST_DATA_DIR=@DATA_DIR@
+# Never pull: this image only exists locally (built by install.sh).
+Pull=never
+# Leave time for aria2 to save its control files on stop (default 10 s).
+StopTimeout=30
+# Unhealthy (aria2 gone, background loop stuck, web server not answering) three times
+# in a row: Podman kills the container and systemd starts it again (Restart=always).
+HealthCmd=python3 -m app.health
+HealthInterval=1m
+HealthTimeout=20s
+HealthRetries=3
+HealthStartPeriod=1m
+HealthOnFailure=kill
+
+[Service]
+Restart=always

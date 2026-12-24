@@ -1,0 +1,17 @@
+# Rendered by install.sh into ~/.config/containers/systemd/ – edit the template in the repo.
+# Generates wikipedia-kiwix.service.
+
+[Unit]
+Description=Offline Wikipedia – kiwix-serve
+
+[Container]
+ContainerName=wikipedia-kiwix
+Image=@KIWIX_IMAGE@
+Pod=wikipedia.pod
+Volume=@DATA_DIR@:/data:ro,z
+# The image entrypoint runs: kiwix-serve --port=$PORT <Exec args>
+Environment=PORT=@KIWIX_PORT@
+Exec=--library /data/library.xml --monitorLibrary --nodatealiases
+
+[Service]
+Restart=always
