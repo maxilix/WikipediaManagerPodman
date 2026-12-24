@@ -1,0 +1,24 @@
+# Manager image: built from the kiwix-serve image, so that kiwix-manage uses exactly the
+# same libkiwix as the server and library.xml is always compatible. install.sh passes
+# the tag.
+ARG KIWIX_IMAGE=ghcr.io/kiwix/kiwix-serve:3.8.2
+FROM ${KIWIX_IMAGE}
+
+LABEL io.github.wikipedia-manager.component="manager"
+
+USER root
+RUN apk add --no-cache python3 aria2
+
+COPY app /opt/manager/app
+WORKDIR /opt/manager
+
+USER user
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    DATA_DIR=/data \
+    MANAGER_PORT=8091 \
+    KIWIX_PORT=8090
+
+EXPOSE 8091
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]
+CMD ["python3", "-m", "app"]
