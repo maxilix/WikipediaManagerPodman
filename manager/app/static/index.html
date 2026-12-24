@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikipedia ZIM manager</title>
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<script type="module" src="static/editions.js"></script>
+</head>
+<body data-page="editions">
+<header>
+  <nav>
+    <span class="title" data-i18n="title">Wikipedia ZIM manager</span>
+    <a href="./" data-nav="editions" data-i18n="nav_editions">Editions</a>
+    <a href="settings" data-nav="settings" data-i18n="nav_settings">Settings</a>
+  </nav>
+  <div class="tools">
+    <a id="kiwix-link" href="#" data-i18n="open_library">Open the library</a>
+    <select id="ui-lang">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+    <button type="button" id="theme-toggle"></button>
+  </div>
+</header>
+<main>
+  <div id="message" class="banner err hidden"></div>
+  <div id="upstream-warning" class="banner warn hidden"></div>
+
+  <section>
+    <h2 data-i18n="editions">Editions</h2>
+    <table>
+      <thead>
+        <tr><th data-i18n="col_edition">Edition</th><th data-i18n="col_file">File</th>
+            <th data-i18n="col_version">Version</th><th data-i18n="col_size">Size</th>
+            <th data-i18n="col_status">Status</th><th data-i18n="col_progress">Progress</th>
+            <th></th></tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="7" class="small" data-i18n="loading">Loading…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 data-i18n="add_title">Add an edition</h2>
+    <form id="add-form" class="inline">
+      <label><span data-i18n="field_lang">Language</span> <select id="lang" required></select></label>
+      <label><span data-i18n="field_selection">Selection</span> <select id="selection" required></select></label>
+      <label><span data-i18n="field_flavour">Flavour</span> <select id="flavour" required></select></label>
+      <button type="submit" class="primary" id="add-button" data-i18n="add">Add</button>
+      <span id="add-info" class="small"></span>
+    </form>
+  </section>
+</main>
+<footer id="footer"></footer>
+
+<dialog id="delete-dialog">
+  <h3 data-i18n="del_title">Delete this file permanently?</h3>
+  <p><code id="delete-file"></code></p>
+  <p id="delete-explanation"></p>
+  <p><strong data-i18n="del_irreversible">This cannot be undone.</strong></p>
+  <div class="buttons">
+    <button type="button" id="delete-keep" data-i18n="del_keep" autofocus>Keep it</button>
+    <button type="button" id="delete-confirm" class="danger-strong" data-i18n="del_confirm">Delete permanently</button>
+  </div>
+</dialog>
+</body>
+</html>

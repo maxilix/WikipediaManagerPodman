@@ -1,0 +1,111 @@
+/* Wikipedia ZIM manager – shared by every page. Colours are variables: the dark theme
+   only redefines them (html[data-theme="dark"], set by theme.js / common.js). */
+
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9; --surface: #fff; --text: #1f2328; --muted: #6b7280;
+  --border: #d6d9de; --hover: #f1f5f9; --header: #2a4b8d; --accent: #2a4b8d;
+  --track: #e5e7eb; --danger: #991b1b; --danger-bg: #fee2e2; --danger-border: #fca5a5;
+  --danger-strong: #b91c1c; --warn: #92400e; --warn-bg: #fef3c7; --ok: #166534;
+  --backdrop: rgba(0, 0, 0, .35);
+  --s-blue: #1e40af; --s-blue-bg: #dbeafe; --s-grey: #475569; --s-grey-bg: #f1f5f9;
+  --s-green: #166534; --s-green-bg: #dcfce7; --s-purple: #6b21a8; --s-purple-bg: #f3e8ff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115; --surface: #181b21; --text: #e4e6ea; --muted: #9aa3af;
+  --border: #2e333c; --hover: #232831; --header: #1c2f57; --accent: #5b84d6;
+  --track: #2e333c; --danger: #fca5a5; --danger-bg: #3b1518; --danger-border: #7f2a2a;
+  --danger-strong: #b91c1c; --warn: #fcd34d; --warn-bg: #3a2c0d; --ok: #86efac;
+  --backdrop: rgba(0, 0, 0, .6);
+  --s-blue: #93c5fd; --s-blue-bg: #172a4d; --s-grey: #cbd5e1; --s-grey-bg: #262b33;
+  --s-green: #86efac; --s-green-bg: #12331f; --s-purple: #d8b4fe; --s-purple-bg: #2e1a45;
+}
+
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; color: var(--text); background: var(--bg); }
+
+/* --- Banner --- */
+header { background: var(--header); color: #fff; padding: .6rem 1.2rem;
+         display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+         flex-wrap: wrap; }
+header nav { display: flex; align-items: center; gap: 1.2rem; }
+header .title { font-weight: 600; margin-right: .4rem; }
+header nav a { color: rgba(255, 255, 255, .8); text-decoration: none; padding: .15rem 0;
+               border-bottom: 2px solid transparent; }
+header nav a:hover { color: #fff; }
+header nav a.active { color: #fff; border-bottom-color: #fff; }
+header .tools { display: flex; align-items: center; gap: .8rem; }
+header .tools a { color: #fff; font-weight: 600; }
+header select, header button { font: inherit; font-size: .85rem; color: #fff;
+         background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .35);
+         border-radius: 4px; padding: .2rem .4rem; min-width: 0; cursor: pointer; }
+header select option { color: var(--text); background: var(--surface); }
+header button:hover, header select:hover { background: rgba(255, 255, 255, .22); }
+
+/* --- Layout --- */
+main { padding: 1.2rem; max-width: 1200px; margin: 0 auto; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+          padding: 1rem; margin-bottom: 1rem; }
+h2 { font-size: 1rem; margin: 0 0 .8rem; }
+footer { color: var(--muted); font-size: .8rem; text-align: center; padding: 0 1rem 1rem; }
+.small { font-size: .8rem; color: var(--muted); }
+.hidden { display: none; }
+
+/* --- Editions table --- */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border);
+         vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; }
+td.file { font-family: ui-monospace, monospace; font-size: .85rem; word-break: break-all; }
+td.actions { white-space: nowrap; }
+.status { display: inline-block; padding: .1rem .5rem; border-radius: 999px;
+          font-size: .8rem; font-weight: 600; white-space: nowrap;
+          background: var(--s-grey-bg); color: var(--s-grey); }
+.s-downloading, .s-installing { background: var(--s-blue-bg); color: var(--s-blue); }
+.s-error { background: var(--danger-bg); color: var(--danger); }
+.s-served { background: var(--s-green-bg); color: var(--s-green); }
+.s-update_available, .s-untracked { background: var(--warn-bg); color: var(--warn); }
+.s-ready_to_delete { background: var(--s-purple-bg); color: var(--s-purple); }
+.bar { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; min-width: 120px; }
+.bar > div { height: 100%; background: var(--accent); }
+.error-text { font-size: .8rem; color: var(--danger); }
+code.command { display: block; margin-top: .2rem; font-size: .8rem; user-select: all;
+               word-break: break-all; }
+
+/* --- Controls --- */
+button { font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 4px;
+         border: 1px solid var(--border); background: var(--surface); color: var(--text);
+         cursor: pointer; }
+button:hover { background: var(--hover); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--danger); border-color: var(--danger-border); }
+button.danger:hover { background: var(--danger-bg); }
+button.danger-strong { background: var(--danger-strong); border-color: var(--danger-strong); color: #fff; }
+button:disabled { opacity: .5; cursor: default; }
+select, input { font: inherit; padding: .3rem; }
+select { min-width: 9rem; }
+input[type="number"] { width: 8rem; }
+form.inline { display: flex; gap: .6rem; align-items: end; flex-wrap: wrap; }
+form.inline label { display: flex; flex-direction: column; font-size: .8rem; color: var(--muted); gap: .2rem; }
+
+/* --- Settings --- */
+.field { display: grid; grid-template-columns: minmax(12rem, 22rem) 1fr; gap: .3rem 1rem;
+         align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.field:last-of-type { border-bottom: none; }
+.field label { font-weight: 600; font-size: .92rem; }
+.field .help { grid-column: 2; margin: 0; }
+.field .unit { color: var(--muted); font-size: .9rem; margin-left: .3rem; }
+.form-buttons { display: flex; align-items: center; gap: .8rem; }
+.ok-text { color: var(--ok); font-size: .9rem; }
+
+/* --- Banners and dialog --- */
+.banner { padding: .6rem .8rem; border-radius: 6px; margin-bottom: 1rem; font-size: .9rem; }
+.warn { background: var(--warn-bg); color: var(--warn); }
+.err { background: var(--danger-bg); color: var(--danger); }
+dialog { border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; max-width: 34rem;
+         background: var(--surface); color: var(--text); }
+dialog::backdrop { background: var(--backdrop); }
+dialog h3 { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--danger); }
+dialog code { word-break: break-all; }
+dialog .buttons { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Wikipedia ZIM manager</title>
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<script type="module" src="static/settings.js"></script>
+</head>
+<body data-page="settings" data-title-key="settings_title">
+<header>
+  <nav>
+    <span class="title" data-i18n="title">Wikipedia ZIM manager</span>
+    <a href="./" data-nav="editions" data-i18n="nav_editions">Editions</a>
+    <a href="settings" data-nav="settings" data-i18n="nav_settings">Settings</a>
+  </nav>
+  <div class="tools">
+    <a id="kiwix-link" href="#" data-i18n="open_library">Open the library</a>
+    <select id="ui-lang">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+    <button type="button" id="theme-toggle"></button>
+  </div>
+</header>
+<main>
+  <div id="message" class="banner err hidden"></div>
+  <p class="small" data-i18n="settings_intro">These settings apply to the server, for every browser and device.</p>
+
+  <form id="settings-form">
+    <section>
+      <h2 data-i18n="sec_downloads">Downloads</h2>
+      <div class="field">
+        <label for="download_limit" data-i18n="set_download_limit">Maximum download speed</label>
+        <div><input type="number" id="download_limit" min="0" max="10000" step="0.1" required><span class="unit" data-i18n="unit_speed">MB/s</span></div>
+        <p class="help small" data-i18n="set_download_limit_help"></p>
+      </div>
+      <div class="field">
+        <label for="retry_minutes" data-i18n="set_retry_minutes">Retry failed downloads after</label>
+        <div><input type="number" id="retry_minutes" min="0" max="1440" step="1" required><span class="unit" data-i18n="unit_minutes">min</span></div>
+        <p class="help small" data-i18n="set_retry_minutes_help"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="sec_upstream">Kiwix catalog</h2>
+      <div class="field">
+        <label for="upstream_check_hours" data-i18n="set_upstream_check_hours">Check for new versions on download.kiwix.org every</label>
+        <div><input type="number" id="upstream_check_hours" min="1" max="168" step="1" required><span class="unit" data-i18n="unit_hours">h</span></div>
+        <p class="help small" data-i18n="set_upstream_check_hours_help"></p>
+      </div>
+      <div class="form-buttons">
+        <button type="button" id="refresh-now" data-i18n="refresh_now">Check now</button>
+        <span id="upstream-status" class="small"></span>
+      </div>
+    </section>
+
+    <div class="form-buttons">
+      <button type="submit" class="primary" id="save" data-i18n="save">Save</button>
+      <span id="saved" class="ok-text"></span>
+    </div>
+  </form>
+</main>
+</body>
+</html>
